@@ -1,0 +1,206 @@
+.alerts-page {
+  padding: 2rem 2.5rem;
+  background: #f8fafc;
+  min-height: 100vh;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.alerts-page h2 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #111827;
+  margin-bottom: 2rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.alerts-page h2::before {
+  content: '';
+  display: inline-block;
+  width: 24px;
+  height: 24px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23EF4444'%3E%3Cpath d='M11.001 2.04938C11.001 2.04938 5.25096 3.27438 5.25096 8.40038C5.25096 10.0344 5.85996 13.9154 5.25096 16.8004C4.64196 19.6854 3 21.6004 3 21.6004H21C21 21.6004 19.359 19.6854 18.75 16.8004C18.141 13.9154 18.75 10.0344 18.75 8.40038C18.75 3.27438 13 2.04938 13 2.04938H11.001Z'%3E%3C/path%3E%3Cpath d='M9 21.6004C9 23.1524 10.343 24.4004 12 24.4004C13.657 24.4004 15 23.1524 15 21.6004H9Z' fill='%23EF4444'%3E%3C/path%3E%3C/svg%3E") no-repeat center;
+}
+
+.no-alerts {
+  font-size: 1.05rem;
+  font-weight: 500;
+  color: #065f46;
+  background-color: #ecfdf5;
+  padding: 1.25rem;
+  border-radius: 12px;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  border: 1px solid #a7f3d0;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.no-alerts::before {
+  content: '✓';
+  font-size: 1.25rem;
+}
+
+.alert-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 1.75rem;
+}
+
+.alert-card {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 1.75rem;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 
+              0 2px 4px -1px rgba(0, 0, 0, 0.02);
+  border-left: 5px solid #f59e0b;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.alert-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 
+              0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+.alert-card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background-color: rgba(239, 68, 68, 0.1);
+}
+
+.alert-card h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #111827;
+  margin-bottom: 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.alert-card h3::before {
+  content: '';
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background-color: #ef4444;
+  flex-shrink: 0;
+}
+
+.alert-id {
+  font-size: 0.85rem;
+  color: #6b7280;
+  font-weight: 400;
+  margin-left: 0.5rem;
+}
+
+.alert-card .battery {
+  font-size: 0.9rem;
+  color: #4b5563;
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.alert-card .battery.low {
+  color: #ef4444;
+  font-weight: 500;
+}
+
+.alert-card ul {
+  padding-left: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.alert-card ul li {
+  font-size: 0.95rem;
+  padding: 0.75rem;
+  border-radius: 8px;
+  background-color: #fef2f2;
+  color: #b91c1c;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  line-height: 1.5;
+}
+
+.alert-card ul li::before {
+  content: '⚠️';
+  font-size: 0.9rem;
+  flex-shrink: 0;
+}
+
+.alert-card.healthy {
+  border-left-color: #10b981;
+}
+
+.alert-card.healthy::after {
+  background-color: rgba(16, 185, 129, 0.1);
+}
+
+.alert-card.healthy ul li {
+  background-color: #ecfdf5;
+  color: #065f46;
+}
+
+.alert-card.warning {
+  border-left-color: #f59e0b;
+}
+
+.alert-card.warning::after {
+  background-color: rgba(245, 158, 11, 0.1);
+}
+
+.alert-card.warning ul li {
+  background-color: #fffbeb;
+  color: #92400e;
+}
+
+/* Status indicator in top right corner */
+.alert-status {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  padding: 0.25rem 0.75rem;
+  border-radius: 12px;
+}
+
+.alert-status.critical {
+  background-color: #fee2e2;
+  color: #b91c1c;
+}
+
+.alert-status.warning {
+  background-color: #fef3c7;
+  color: #92400e;
+}
+
+/* Timestamp styling */
+.alert-timestamp {
+  font-size: 0.8rem;
+  color: #6b7280;
+  margin-top: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}

@@ -1,0 +1,33 @@
+.login-page {
+  max-width: 360px;
+  margin: 80px auto;
+  text-align: center;
+  font-family: 'Inter', sans-serif;
+}
+
+.login-page h2 {
+  margin-bottom: 1rem;
+  font-size: 1.75rem;
+}
+
+.login-page input {
+  width: 100%;
+  padding: 0.75rem;
+  margin-bottom: 1rem;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
+.login-page button {
+  padding: 0.75rem 1.5rem;
+  background-color: #10b981;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.error {
+  color: red;
+  margin-top: 0.5rem;
+}

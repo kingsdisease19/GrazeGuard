@@ -1,0 +1,121 @@
+/* Notifications Page */
+.notifications-page {
+  padding: 2rem;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.notifications-page h1 {
+  font-size: 2rem;
+  font-weight: 800;
+  color: #1e293b;
+  margin: 0 0 1rem 0;
+}
+
+.notif-filters {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  align-items: center;
+  margin: 1rem 0 1.5rem 0;
+  background: rgba(255,255,255,0.8);
+  border: 1px solid rgba(0,0,0,0.06);
+  padding: 1rem;
+  border-radius: 12px;
+  backdrop-filter: blur(8px);
+}
+
+.notif-filters input,
+.notif-filters select {
+  padding: 0.75rem 1rem;
+  border-radius: 10px;
+  border: 2px solid #e2e8f0;
+  background: white;
+  min-width: 220px;
+  font-size: 0.95rem;
+  color: #334155;
+  transition: all 0.2s ease;
+}
+
+.notif-filters input:focus,
+.notif-filters select:focus {
+  outline: none;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 4px rgba(59,130,246,0.1);
+}
+
+/* States */
+.notif-state {
+  text-align: center;
+  padding: 3rem 2rem;
+  border-radius: 16px;
+  font-weight: 600;
+}
+
+.notif-loading { background: #eff6ff; color: #1d4ed8; border: 2px solid #bfdbfe; }
+.notif-error { background: #fee2e2; color: #b91c1c; border: 2px solid #fecaca; }
+.notif-empty { background: #f1f5f9; color: #0f172a; border: 2px dashed #cbd5e1; }
+
+/* List */
+.notif-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 1rem;
+}
+
+.notif-item {
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 1rem 1.1rem;
+  box-shadow: 0 8px 20px -8px rgba(0,0,0,0.15);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.notif-item:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 30px -12px rgba(0,0,0,0.2);
+}
+
+.notif-item.info { border-left: 4px solid #3b82f6; }
+.notif-item.warning { border-left: 4px solid #f59e0b; }
+.notif-item.critical { border-left: 4px solid #ef4444; }
+
+.notif-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+
+.notif-badge {
+  background: #e2e8f0;
+  color: #0f172a;
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+}
+
+.notif-item.info .notif-badge { background: rgba(59,130,246,0.15); color: #1d4ed8; }
+.notif-item.warning .notif-badge { background: rgba(245,158,11,0.15); color: #b45309; }
+.notif-item.critical .notif-badge { background: rgba(239,68,68,0.15); color: #b91c1c; }
+
+.notif-time { color: #94a3b8; font-size: 0.8rem; }
+
+.notif-title { margin: 0.25rem 0 0.25rem 0; font-size: 1.05rem; color: #0f172a; font-weight: 800; }
+
+.notif-message { margin: 0.25rem 0 0 0; color: #334155; line-height: 1.5; font-size: 0.95rem; }
+
+.notif-meta { margin-top: 0.75rem; font-size: 0.8rem; color: #64748b; background: #f8fafc; padding: 0.5rem; border-radius: 8px; border: 1px solid #e2e8f0; }
+
+/* Accessibility focus */
+.notif-item:focus-within {
+  outline: 2px solid #3b82f6;
+  outline-offset: 2px;
+}
