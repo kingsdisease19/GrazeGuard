@@ -12,7 +12,6 @@ import {
   LogOut,
   MessageSquare,
   FileText,
-  Brain,
 } from 'lucide-react';
 import './sidebar.css';
 
@@ -56,10 +55,7 @@ function Sidebar() {
           <FileText className="nav-icon" />
           {!collapsed && <span>Animal Profiles</span>}
         </NavLink>
-        <NavLink to="/ai-predictions" className={({ isActive }) => isActive ? 'nav-item active' : 'nav-item'}>
-          <Brain className="nav-icon" />
-          {!collapsed && <span>AI Predictions</span>}
-        </NavLink>
+
         <NavLink to="/alerts" className={({ isActive }) => isActive ? 'nav-item active' : 'nav-item'}>
           <Bell className="nav-icon" />
           {!collapsed && <span>Alerts</span>}

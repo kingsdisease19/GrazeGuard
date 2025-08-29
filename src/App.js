@@ -9,7 +9,7 @@ import Health from './pages/Health';
 import Alerts from './pages/Alerts';
 import Notifications from './pages/Notifications';
 import AnimalProfiles from './pages/AnimalProfiles';
-import AIHealthPredictions from './pages/AIHealthPredictions';
+
 import NotFound from './pages/NotFound'; // New component
 import './App.css';
 
@@ -51,7 +51,7 @@ function App() {
               <Route path="/alerts" element={<Alerts />} />
               <Route path="/notifications" element={<Notifications />} />
               <Route path="/profiles" element={<AnimalProfiles />} />
-              <Route path="/ai-predictions" element={<AIHealthPredictions />} />
+
               <Route path="*" element={<NotFound />} />
             </Routes>
           </div>
